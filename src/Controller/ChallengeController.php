@@ -2,7 +2,7 @@
 
 namespace App\Controller;
 
-use App\Service\ChallengeHandler;
+use App\Repository\ChallengeRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
@@ -11,10 +11,9 @@ use Symfony\Component\Routing\Attribute\Route;
 final class ChallengeController extends AbstractController
 {
     #[Route('/{id}', name: 'show')]
-    public function show(ChallengeHandler $challengeHandler, int $id): Response
+    public function show(ChallengeRepository $challengeRepository, int $id): Response
     {
-
-        $challenge = $challengeHandler->getChallengeById($id);
+        $challenge = $challengeRepository->find($id);
 
         if (!$challenge) {
             throw $this->createNotFoundException("Challenge #{$id} introuvable");
